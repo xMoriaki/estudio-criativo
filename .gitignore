@@ -1,0 +1,15 @@
+# deste computador: nunca vai para o repositório
+/meu/
+/trabalho/
+/programas/
+/.venv/
+/.mcp.json
+/.cursor/
+/.gemini/
+/.vscode/
+/.codex/
+/opencode.json
+/.claude/
+__pycache__/
+*.pyc
+.DS_Store

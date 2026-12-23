@@ -1,0 +1,84 @@
+{
+ "peca": "DraFicticia_melasma",
+ "caso": {
+  "quem_fala": "Dra. Helena Prado, dermatologista FICTÍCIA (teste)",
+  "quem_le_e_como_esta": "mulher que já tentou de tudo para o melasma, cansada, muitas vezes culpada por outros",
+  "sentir_no_fim": "respeitada e bem informada, sem culpa",
+  "humor": "nenhum: mexe com autoestima",
+  "area": "saude",
+  "proibido_aqui": "prometer resultado ou cura, antes e depois, mostrar paciente, causar medo, foto de pele retocada",
+  "identificacao_obrigatoria": "Dra. Helena Prado, MÉDICA, CRM-SP 000000, RQE 00000 (números fictícios)",
+  "vem_do_cliente": "num caso real: ensaio dela, CRM, RQE e aprovação do texto",
+  "observacoes": "miolo calmo de propósito: a série é a mesma parede ao longo do dia, o que muda é a luz"
+ },
+ "direcoes": [
+  {
+   "linguagem": "foto",
+   "ideia": "a luz da janela anda pela parede, da manhã à noite, e marca as horas",
+   "por_que_sim_ou_nao": "sim: a causa do problema aparece na cena, sem assustar"
+  },
+  {
+   "linguagem": "ilustracao",
+   "ideia": "corte da pele em lápis, com a luz entrando por camadas",
+   "por_que_sim_ou_nao": "não: vira aula de anatomia, e quem lê já está cansada de explicação"
+  },
+  {
+   "linguagem": "tipografia",
+   "ideia": "só as frases que a pessoa ouve, riscadas e respondidas",
+   "por_que_sim_ou_nao": "não: põe a culpa em primeiro plano"
+  }
+ ],
+ "escolhida": 1,
+ "ideia_mae": "A ideia deste carrossel é que o melasma responde à luz de todos os dias, não só à praia, expressa visualmente por uma parede em que a luz da janela anda da manhã à noite",
+ "laminas": [
+  {
+   "n": 1,
+   "texto": "Seu melasma não espera o verão. / A luz de todos os dias já conta.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  },
+  {
+   "n": 2,
+   "texto": "Não é descuido. / Melasma é uma condição crônica. Luz, hormônios e genética participam.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  },
+  {
+   "n": 3,
+   "texto": "A luz entra pela janela. / O vidro comum barra a UVB, mas deixa passar luz visível e boa parte da UVA.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  },
+  {
+   "n": 4,
+   "texto": "Filtro com cor protege de mais luz. / Os pigmentos, como os óxidos de ferro, ajudam contra a luz visível.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  },
+  {
+   "n": 5,
+   "texto": "Controlar não é apagar. / As manchas podem voltar. Por isso o tratamento é um acompanhamento, não um procedimento único.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  },
+  {
+   "n": 6,
+   "texto": "Na consulta, eu olho: seu tom de pele, sua rotina de luz, hormônios e remédios, o que você já tentou.",
+   "ideia": "ver monta.py",
+   "letra": "serifa do conjunto no título; a lista é a letra dela à mão (Nothing You Could Do)",
+   "nota": ""
+  },
+  {
+   "n": 7,
+   "texto": "Vamos olhar a sua pele com calma? / Agende uma avaliação.",
+   "ideia": "ver monta.py",
+   "letra": "Noto Serif Display condensada leve + itálico (voz dela, calma) e Hanken Grotesk",
+   "nota": ""
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+name: Instalação do zero
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  instalar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar como uma pessoa faria
+        run: python instalar.py
+      - name: Fontes dos exemplos
+        run: |
+          python tools/fontes.py instalar exemplos/quatro_linguagens/material/fontes_usadas
+          python tools/fontes.py instalar exemplos/DraFicticia_melasma/material/fontes_usadas
+      - name: Montar uma peça de cada exemplo
+        run: |
+          python exemplos/quatro_linguagens/monta.py jazz faixa
+          python exemplos/quatro_linguagens/monta.py ler 1
+          python exemplos/DraFicticia_melasma/monta.py 1
+      - name: Testes
+        run: python tools/testes.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pecas-${{ matrix.os }}
+          path: trabalho/out/_rascunho/**/*.png
+          if-no-files-found: ignore
