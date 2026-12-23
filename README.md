@@ -2,7 +2,7 @@
 
 Um diretor criativo dentro da sua IA. Você traz o tema; ela pensa a ideia, monta no [PhotoCraft](https://github.com/storytold/photocraft) e entrega o PSD editável: carrossel, post, story, capa, anúncio.
 
-![Quatro peças feitas com as mesmas ferramentas](exemplos/quatro_linguagens/preview.jpg)
+![Cinco peças de estilos diferentes penduradas num varal, com o título "Cada tema tem a sua cara."](exemplos/apresentacao.jpg)
 
 ## Instalar
 Copie e cole na sua IA (Claude Code, Codex, Cursor, Gemini CLI, Copilot ou outra que rode comandos no computador):
