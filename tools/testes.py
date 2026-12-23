@@ -180,6 +180,8 @@ def aprendizado():
 
 def instalador():
     sys.path.insert(0, RAIZ); import instalar
+    q = [instalar.interessa("photocraft-0.24.6-linux-x86_64/" + n) for n in ("bin/photocraft-cli", "bin/photocraft", "share/bash-completion/completions/photocraft-cli")]; ok("pacote de Linux: pega o programa, não o auxiliar de mesmo nome", q == [True, False, False], q)
+    ok("programa que não abre vira aviso", instalar.roda(os.path.abspath("nao-existe"), "--version").returncode == 1)
     for t in ("{ruim", '{"mcpServers": {"outro": {"command": "x"}}, "tema": 1}'):
         with open("c.json", "w") as h: h.write(t)
         instalar.junta(os.path.abspath("c.json"), "mcpServers", "photocraft", valor={"command": "py"})

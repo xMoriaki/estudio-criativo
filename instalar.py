@@ -25,7 +25,9 @@ BIBLIOTECAS = {"PIL": "pillow", "numpy": "numpy", "fontTools": "fonttools"}; EXT
 
 
 def diz(t): print(t, flush=True)
-def roda(*c, **k): return subprocess.run([str(x) for x in c], capture_output=True, text=True, encoding="utf-8", errors="replace", **k)
+def roda(*c, **k):
+    try: return subprocess.run([str(x) for x in c], capture_output=True, text=True, encoding="utf-8", errors="replace", **k)
+    except OSError as e: return subprocess.CompletedProcess(c, 1, "", str(e))      # programa que não abre vira aviso, não um erro do Python
 def tem(py, mod): return roda(py, "-c", f"import {mod}").returncode == 0
 
 
@@ -51,6 +53,11 @@ def python_do_estudio():
     return py
 
 
+def interessa(n):
+    """só o programa de linha de comando e as licenças. O pacote de Linux tem outro "photocraft-cli", de texto, na pasta completions."""
+    return "completions" not in n.split("/") and os.path.basename(n) in ("photocraft-cli", "photocraft-cli.exe", "portable.txt", "NOTICE", "LICENSE-MIT", "LICENSE-APACHE", "ATTRIBUTION.md")
+
+
 def instala_photocraft():
     achado = ambiente.photocraft()
     if achado:
@@ -66,11 +73,11 @@ def instala_photocraft():
                 for b in iter(lambda: r.read(1 << 20), b""): f.write(b); h.update(b)
         except OSError as e: sys.exit(f"o download do PhotoCraft parou ({type(e).__name__}): rodar de novo")
         if h.hexdigest() != digital: sys.exit("o arquivo baixado não é o oficial (impressão digital diferente). Nada foi instalado; rodar de novo.")
-        prov = alvo + ".tmp"; shutil.rmtree(prov, ignore_errors=True); os.makedirs(prov); quer = lambda n: os.path.basename(n) in ("photocraft-cli", "photocraft-cli.exe", "portable.txt", "NOTICE", "LICENSE-MIT", "LICENSE-APACHE", "ATTRIBUTION.md")
-        z = zipfile.ZipFile(arq) if nome.endswith(".zip") else tarfile.open(arq)      # só o programa de linha de comando e as licenças
+        prov = alvo + ".tmp"; shutil.rmtree(prov, ignore_errors=True); os.makedirs(prov)
+        z = zipfile.ZipFile(arq) if nome.endswith(".zip") else tarfile.open(arq)
         with z:
             for n in z.namelist() if nome.endswith(".zip") else z.getnames():
-                if quer(n):
+                if interessa(n):
                     with (z.open(n) if nome.endswith(".zip") else z.extractfile(n)) as de, open(os.path.join(prov, os.path.basename(n)), "wb") as para: shutil.copyfileobj(de, para)
         if not ambiente.WIN: os.chmod(os.path.join(prov, "photocraft-cli"), 0o755)
         shutil.rmtree(alvo, ignore_errors=True); os.replace(prov, alvo)
